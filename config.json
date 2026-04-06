@@ -1,0 +1,67 @@
+{
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "llama3.2"
+  },
+  "browser": {
+    "type": "chrome",
+    "headless": false
+  },
+  "quiz_url": "https://semestral.amaes.com/2522/login/index.php",
+  "delay_between_questions": 2.0,
+  "selectors": {
+    "_comment": "Selectors are tried in order. First non-empty match wins. Add your LMS selectors here.",
+    "question": [
+      ".question_text",
+      ".question-text",
+      ".qtext",
+      ".vtbegenerated p",
+      ".quiz-question-stem",
+      "[class*='questionText']",
+      "[class*='question-body']",
+      "[class*='question_body']",
+      "[data-automation*='question']",
+      ".stem"
+    ],
+    "answer_label": [
+      ".answer_label",
+      ".answer-label",
+      ".answer label",
+      ".answerChoice label",
+      ".choice label",
+      ".option label",
+      "label.answer",
+      "label[for]"
+    ],
+    "next_button": [
+      ".btn-next",
+      ".mod_quiz-next-nav",
+      "button[class*='next']",
+      "a[class*='next']",
+      "input[type='submit'][value*='Next']",
+      "input[type='submit'][value*='next']",
+      "button[class*='submit']",
+      "#submit-quiz",
+      ".submit-quiz",
+      "input[type='submit']"
+    ]
+  },
+  "_profiles_note": "Below are known working selector sets for common LMS platforms. Copy a profile's selectors above to use it.",
+  "profiles": {
+    "canvas": {
+      "question": [".question_text"],
+      "answer_label": [".answer_label", "label.answer_label"],
+      "next_button": [".btn-next", "button.btn-next", "input[type='submit']"]
+    },
+    "moodle": {
+      "question": [".qtext"],
+      "answer_label": [".answer label", ".r0 label", ".r1 label"],
+      "next_button": [".mod_quiz-next-nav button", "input[name='next']"]
+    },
+    "blackboard": {
+      "question": [".vtbegenerated p", ".question-text p"],
+      "answer_label": [".answerChoice label", ".choiceText"],
+      "next_button": ["a[title='Next Page']", "button#_nav_next"]
+    }
+  }
+}
